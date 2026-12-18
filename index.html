@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squired Marketing — Specialist. Not Generalist.</title>
+  <meta name="description" content="Amazon, Flipkart, social and brand marketing run on contribution margin, not ROAS.">
+  <!-- TODO before launch: swap to self-hosted woff2 (brand spec) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy: #1A1F5C;
+  --orange: #F26B1F;
+  --white: #FFFFFF;
+  --ink: #12153F;
+  --mist: #F4F5FA;
+  --line: #DADCEA;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Inter Tight", system-ui, sans-serif;
+  --radius: 14px;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--white); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--display); color: var(--navy); line-height: 1.15; margin: 0 0 .5rem; }
+
+/* Header — nav CTA is navy to protect the orange budget */
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem;
+  padding: .9rem clamp(1rem, 4vw, 2.5rem); background: var(--white); border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--navy); text-decoration: none; }
+.logo span { color: var(--navy); }
+.tabs { display: flex; gap: .25rem; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.tabs a { padding: .5rem .8rem; color: var(--ink); text-decoration: none; font-weight: 500; white-space: nowrap;
+  border-bottom: 2px solid transparent; }
+.tabs a:hover { color: var(--navy); }
+.tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--orange); } /* orange #1 */
+.btn-nav { padding: .55rem 1rem; border-radius: 999px; background: var(--navy); color: var(--white);
+  text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+/* Hero */
+.hero { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem) 3rem; }
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); max-width: 16ch; }
+.hero h1 em { font-style: italic; color: var(--navy); text-decoration: underline; text-decoration-color: var(--orange); } /* orange #2 */
+.hero .lede { font-size: 1.15rem; max-width: 58ch; }
+.picked { margin-top: 1.25rem; font-size: .9rem; color: #555a7a; }
+
+/* CTA — the only filled orange element */
+.btn-cta { display: inline-block; margin-top: 1.25rem; padding: .85rem 1.4rem; border: 0; border-radius: 999px;
+  background: var(--orange); color: var(--white); font: 600 1rem var(--body); text-decoration: none; cursor: pointer; } /* orange #3 */
+.btn-cta:hover { filter: brightness(.95); }
+
+/* Panels (engineer fragments) */
+#panels { max-width: var(--max); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
+.panel { padding: 3rem 0; border-top: 1px solid var(--line); }
+.panel[hidden] { display: none; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--navy); margin: 0 0 .6rem; }
+.panel-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+.lede { max-width: 62ch; font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.75rem 0; }
+.card { background: var(--mist); border-radius: var(--radius); padding: 1.4rem; }
+.card h3 { font-size: 1.2rem; }
+.card p { margin: 0; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--navy); border: 1px solid var(--navy);
+  border-radius: 999px; padding: .1rem .55rem; margin-bottom: .6rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .75rem; margin: 1rem 0 0; }
+.metrics div { background: var(--white); border-radius: 10px; padding: .7rem; }
+.metrics dt { font-size: .78rem; color: #555a7a; }
+.metrics dd { margin: .2rem 0 0; font-family: var(--display); font-size: 1.3rem; color: var(--navy); }
+.metrics dd.tbd { font-family: var(--body); font-size: .85rem; color: #8a8fb0; border: 1px dashed var(--line); border-radius: 6px; padding: .15rem .4rem; }
+.media-slot { display: grid; place-items: center; min-height: 220px; border: 2px dashed var(--line); border-radius: var(--radius);
+  color: #8a8fb0; font-size: .9rem; text-align: center; padding: 1rem; }
+
+/* Contact form */
+.lead-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 720px; margin-top: 1.5rem; }
+.field { display: grid; gap: .35rem; font-weight: 500; font-size: .92rem; }
+.field:has(textarea), .lead-form .btn-cta, .form-note { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { font: inherit; padding: .7rem .8rem; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--white); color: var(--ink); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.form-note { font-size: .9rem; color: #555a7a; margin: 0; }
+.lead-form .btn-cta { justify-self: start; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 2rem clamp(1rem, 4vw, 2.5rem); color: #555a7a; font-size: .9rem; text-align: center; }
+
+@media (max-width: 720px) {
+  .site-header { flex-wrap: wrap; gap: .5rem; }
+  .tabs { order: 3; flex-basis: 100%; }
+  .btn-nav { margin-left: auto; font-size: .85rem; }
+  .lead-form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">Squired<span>.</span></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#sm" data-tab="sm">SM</a>
+      <a href="#ecom" data-tab="ecom">Ecom</a>
+      <a href="#brand" data-tab="brand">Brand Build</a>
+      <a href="#cases" data-tab="cases">Case Studies</a>
+      <a href="#contact" data-tab="contact">Contact Us</a>
+    </nav>
+    <a class="btn-nav" href="#contact">Get a Margin Teardown</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home" data-tab="home">
+      <p class="eyebrow">Specialist. Not Generalist.</p>
+      <h1>We grow the number your <em>CA</em> sees.</h1>
+      <p class="lede">Squired runs Amazon, Flipkart and social ads for D2C brands on one metric: contribution margin. ROAS looks good on a dashboard. Margin pays salaries. We manage the margin.</p>
+      <a class="btn-cta" href="#contact">Get a Margin Teardown</a>
+      <p class="picked" id="picked" hidden></p>
+    </section>
+
+    <div id="panels">
+<section class="panel" id="ecom" data-tab="ecom">
+  <p class="eyebrow">Amazon and Flipkart</p>
+  <h2 class="panel-title">Marketplace ads run for margin</h2>
+  <p class="lede">We run Amazon India advertising with Flipkart parity. Bids, budgets and listings are managed against contribution margin per SKU, so growth shows up in profit, not only in ROAS.</p>
+  <div class="cards">
+    <article class="card"><h3>Ads across ad types</h3><p>Sponsored Products (Flipkart PLA), Sponsored Brands (Flipkart Brand Shelf) and Sponsored Display (Flipkart Display), allocated by SKU margin and funnel role.</p></article>
+    <article class="card"><h3>Listing optimisation</h3><p>Titles, images, A+ content and pricing tuned to convert the traffic you already pay for. Better conversion lowers ACoS without cutting spend.</p></article>
+    <article class="card"><h3>Sale-event negotiations</h3><p>We handle platform-side deal and promotion negotiations for big sale events, so discounts and ad spend are planned against margin before the event starts.</p></article>
+  </div>
+  <div class="media-slot" role="img" aria-label="Marketplace ads and margin dashboard visual">Visual: marketplace ads and margin dashboard</div>
+</section>
+
+<section class="panel" id="sm" data-tab="sm">
+  <p class="eyebrow">Social Media Marketing</p>
+  <h2 class="panel-title">Social that sells, not just scrolls</h2>
+  <p class="lede">Meta and Instagram ads built for D2C brands. Every reel, creative and audience is judged on one number: what it adds to marketplace contribution margin, not what it adds to a dashboard.</p>
+  <div class="cards">
+    <article class="card"><h3>Meta and Instagram ads</h3><p>Prospecting and retargeting structured around product margin. We scale the SKUs that earn and cap the ones that only look good on ROAS.</p></article>
+    <article class="card"><h3>Reels that convert</h3><p>Short-form video written around the buying moment: hook, proof, offer. Built to lift both store traffic and marketplace search demand.</p></article>
+    <article class="card"><h3>Content tied to marketplace margin</h3><p>Social spend is tracked against Amazon and Flipkart sales lift and net margin. If a campaign does not improve the P&amp;L, we change it.</p></article>
+  </div>
+  <div class="media-slot" role="img" aria-label="Reel and Meta ad creative showcase">Visual: reel and Meta ad creative showcase</div>
+</section>
+
+<section class="panel" id="cases" data-tab="cases">
+  <p class="eyebrow">Case studies</p>
+  <h2 class="panel-title">Margin moved, not just ROAS</h2>
+  <p class="lede">Two brands, one scorecard: contribution margin after ad spend, returns and fees. Figures below are placeholders until each client signs off.</p>
+  <div class="cards">
+    <article class="card case" data-client="uruvar">
+      <h3>Uruvar</h3>
+      <span class="tag">Category: add</span>
+      <p>Marketplace ads and listing work, run against contribution margin instead of the dashboard ROAS number.</p>
+      <dl class="metrics">
+        <div><dt>Contribution margin</dt><dd class="tbd">Add figure</dd></div>
+        <div><dt>Ad spend share of revenue</dt><dd class="tbd">Add figure</dd></div>
+        <div><dt>Time to result</dt><dd class="tbd">Add figure</dd></div>
+      </dl>
+    </article>
+    <article class="card case" data-client="pintuda">
+      <h3>Pintuda</h3>
+      <span class="tag">Category: add</span>
+      <p>Marketplace ads and listing work, run against contribution margin instead of the dashboard ROAS number.</p>
+      <dl class="metrics">
+        <div><dt>Contribution margin</dt><dd class="tbd">Add figure</dd></div>
+        <div><dt>Ad spend share of revenue</dt><dd class="tbd">Add figure</dd></div>
+        <div><dt>Time to result</dt><dd class="tbd">Add figure</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="panel" id="brand" data-tab="brand">
+  <p class="eyebrow">Brand Build</p>
+  <h2 class="panel-title">Build a brand that earns its margin</h2>
+  <p class="lede">Ads buy the first order. Brand buys the repeat, the review and the lower CAC. We build all four layers around contribution margin, so growth stays profitable as spend scales.</p>
+  <div class="cards">
+    <article class="card"><span class="tag">Awareness</span><h3>Social Media</h3><p>Reels, creators and community that build recall before the search. Brand-led content lifts organic traffic and conversion on your Amazon and Flipkart listings.</p></article>
+    <article class="card"><span class="tag">Reach</span><h3>Affiliate</h3><p>Performance partners paid per sale, not per promise. We recruit, track and prune creators and publishers so every commission clears your margin floor.</p></article>
+    <article class="card"><span class="tag">Planning and buying</span><h3>Media</h3><p>Planning and buying across Meta, YouTube and marketplace ad formats. Spend is allocated to what drives contribution margin, not what flatters the dashboard.</p></article>
+    <article class="card"><span class="tag">Reputation</span><h3>ORM</h3><p>Online reputation: reviews, ratings and Q&amp;A on Amazon, Flipkart and Google. Better ratings lift conversion, so the same ad spend returns more profit.</p></article>
+  </div>
+  <div class="media-slot" role="img" aria-label="Brand Build visual showing four layers: social, affiliate, media and reputation">Visual: four-layer brand build diagram</div>
+</section>
+
+<section class="panel" id="contact" data-tab="contact">
+  <p class="eyebrow">Contact us</p>
+  <h2 class="panel-title">Find where your margin leaks</h2>
+  <p class="lede">The margin teardown is free. We go through your Amazon and Flipkart numbers and show where margin leaks. Share a few details and we will reach you on WhatsApp.</p>
+  <form class="lead-form" novalidate>
+    <label class="field">Name<input type="text" name="name" required autocomplete="name"></label>
+    <label class="field">Brand<input type="text" name="brand" autocomplete="organization"></label>
+    <label class="field">Phone<input type="tel" name="phone" required autocomplete="tel" inputmode="tel"></label>
+    <label class="field">Monthly marketplace GMV
+      <select name="gmv">
+        <option value="under-5l">Under ₹5L/month</option>
+        <option value="5l-40l">₹5L–₹40L/month</option>
+        <option value="40l-1.25cr">₹40L–₹1.25Cr/month</option>
+        <option value="above-1.25cr">Above ₹1.25Cr/month</option>
+      </select>
+    </label>
+    <label class="field">Message<textarea name="message" rows="3"></textarea></label>
+    <button class="btn-cta" type="submit">Get a Margin Teardown</button>
+    <p class="form-note" aria-live="polite"></p>
+  </form>
+</section>
+
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Squired Marketing · Kolkata · Amazon India &amp; Flipkart specialists</p>
+  </footer>
+
+  <script>
+// Standalone version: the NumPy ranking from backend/app.py, ported to plain JS (no server needed).
+const TABS = ["sm", "ecom", "brand", "cases"];
+const W = {
+  social: [1, 0, .4, 0], instagram: [1, 0, .3, 0], meta: [.9, .1, .3, 0], reel: [.9, 0, .3, 0],
+  amazon: [0, 1, 0, .2], flipkart: [0, 1, 0, .2], ecom: [0, 1, 0, .1], marketplace: [0, 1, 0, .2], roas: [0, .9, 0, .3],
+  brand: [.3, 0, 1, 0], affiliate: [0, .1, 1, 0], orm: [.1, 0, 1, 0], review: [.1, .2, .8, .1],
+  case: [0, 0, 0, 1], result: [0, .1, 0, .9], proof: [0, .1, 0, .9],
+};
+const PRIOR = [.20, .45, .15, .20];
+const WHATSAPP = "919830000000"; // TODO: real number before launch
+const KEY = "squired_clicks";
+const clicks = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const bump = t => { try { const c = clicks(); c[t] = (c[t] || 0) + 1; localStorage.setItem(KEY, JSON.stringify(c)); } catch {} };
+
+function rank() {
+  const q = new URLSearchParams(location.search);
+  let text = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "q"].map(k => q.get(k) || "").join(" ");
+  try { if (document.referrer) text += " " + new URL(document.referrer).hostname; } catch {}
+  const tokens = text.toLowerCase().match(/[a-z]+/g) || [];
+  const c = clicks();
+  const logits = TABS.map((t, i) => {
+    let intent = 0;
+    for (const [k, row] of Object.entries(W)) if (tokens.some(tok => tok.startsWith(k))) intent += row[i];
+    return 2.5 * intent + 0.8 * Math.log1p(Math.min(c[t] || 0, 50)) + Math.log(PRIOR[i]);
+  });
+  const m = Math.max(...logits), e = logits.map(l => Math.exp(l - m)), s = e.reduce((a, b) => a + b, 0);
+  return { order: TABS.map((t, i) => [t, e[i] / s]).sort((a, b) => b[1] - a[1]), debug: q.has("debug") };
+}
+
+(function init() {
+  const { order, debug } = rank();
+  const tabs = order.map(o => o[0]);
+  const panels = document.getElementById("panels");
+  const nav = document.querySelector(".tabs");
+  const links = Object.fromEntries([...nav.children].map(a => [a.dataset.tab, a]));
+  [...tabs, "contact"].forEach(t => panels.appendChild(document.getElementById(t)));
+  ["home", ...tabs, "contact"].forEach(t => nav.appendChild(links[t]));
+
+  if (debug) {
+    const el = document.getElementById("picked");
+    el.hidden = false;
+    el.textContent = "Rank: " + order.map(([t, p]) => `${t} ${(p * 100).toFixed(0)}%`).join(" · ");
+  }
+
+  nav.addEventListener("click", e => { const t = e.target.closest("a")?.dataset.tab; if (TABS.includes(t)) bump(t); });
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const t = en.target.dataset.tab;
+    nav.querySelectorAll("a").forEach(a => a.dataset.tab === t ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (TABS.includes(t) && !seen.has(t)) { seen.add(t); bump(t); }
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll(".panel, .hero").forEach(s => io.observe(s));
+
+  const form = document.querySelector(".lead-form");
+  form?.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name || !d.phone) { form.querySelector(".form-note").textContent = "Add your name and phone."; return; }
+    const msg = `Hi Squired, I'd like a Margin Teardown.\nName: ${d.name}\nBrand: ${d.brand}\nPhone: ${d.phone}\nMonthly GMV: ${d.gmv}\n${d.message || ""}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    form.querySelector(".form-note").textContent = "Opening WhatsApp. We reply within one working day.";
+  });
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>
