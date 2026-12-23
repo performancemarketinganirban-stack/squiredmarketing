@@ -2,9 +2,9 @@
 
 Live page: https://performancemarketinganirban-stack.github.io/squiredmarketing/
 
-| Version | Where | Git tag |
+| Version | Where | Git branch |
 |---|---|---|
-| v2 (live) | `index.html`, source in `site-v2/` | `v2.0` |
-| v1 (18 Dec 2026) | `v1/index.html`, source in `dynamic-lp/` | `v1.0` |
+| v2 (live) | `index.html`, source in `site-v2/` | `main` |
+| v1 (18 Dec 2026) | `v1/index.html`, source in `dynamic-lp/` | `archive/v1` |
 
 v1 can be viewed at `/v1/`. To put v1 back live: `cp v1/index.html index.html`, then commit and push.
