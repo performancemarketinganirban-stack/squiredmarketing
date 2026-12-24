@@ -4,6 +4,7 @@ Live page: https://performancemarketinganirban-stack.github.io/squiredmarketing/
 
 | Version | Where | Git branch |
 |---|---|---|
+| v5 (staging, line icons) | `staging-v5/index.html`, source in `site-v5/` on the `staging-v5` branch | `staging-v5` |
 | v4 (staging, lighter copy) | `staging-v4/index.html`, source in `site-v4/` on the `staging-v4` branch | `staging-v4` |
 | v3 (staging) | `staging/index.html`, source in `site-v3/` on the `staging` branch | `staging` |
 | v2 (live) | `index.html`, source in `site-v2/` | `main` |
